@@ -1,0 +1,87 @@
+/* =========================================================
+   ANASEA FILM & ANIMATION STUDIO - MARKETPLACE STYLESHEET
+   ========================================================= */
+
+:root {
+    --anasea-navy: #0A192F;
+    --anasea-card: #112240;
+    --anasea-cyan: #00AEEF;
+    --anasea-slate: #8B9DB8;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--anasea-navy);
+    color: #F8FAFC;
+    overflow-x: hidden;
+}
+
+.font-display {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0A192F;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1E3A5F;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00AEEF;
+}
+
+/* Sembunyikan scrollbar horizontal pada filter kategori */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Subtle Glassmorphism & Glow */
+.glass-nav {
+    background: rgba(10, 25, 47, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 174, 239, 0.15);
+}
+
+.hero-gradient {
+    background: radial-gradient(circle at 75% 25%, rgba(0, 174, 239, 0.18) 0%, rgba(139, 157, 184, 0.08) 35%, rgba(10, 25, 47, 1) 75%);
+}
+
+.product-card {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 174, 239, 0.5);
+    box-shadow: 0 20px 35px -15px rgba(0, 174, 239, 0.22);
+}
+
+/* Animasi Modal Detail Produk */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.2s ease-out forwards;
+}
