@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANASEA | Film & Animation Studio Marketplace</title>
+    <meta name="description" content="Marketplace resmi Anasea Studio - Jasa Produksi Film, Animasi 2D/3D, Aset Rigged, dan Preset Sinematik.">
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Konfigurasi Custom Tailwind untuk Palet Biru Anasea -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        anasea: {
+                            navy: '#0A192F',      // Latar belakang utama gelap elegan
+                            dark: '#061020',      // Latar belakang lebih gelap (footer/navbar)
+                            card: '#112240',      // Latar belakang kartu produk
+                            border: '#1E3A5F',    // Garis tepi halus
+                            cyan: '#00AEEF',      // Biru cerah sesuai logo utama
+                            ocean: '#0284C7',     // Biru laut dalam untuk gradien/hover
+                            slate: '#8B9DB8',     // Biru keabu-abuan sesuai aksen logo
+                            light: '#E2E8F0'      // Teks terang
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar bertema Biru Navy */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #061020;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E3A5F;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00AEEF;
+        }
+
+        /* Efek Glassmorphism */
+        .glass-nav {
+            background: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .glass-card {
+            background: rgba(17, 34, 64, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        /* Pola Grid Latar Belakang Sinematik */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(0, 174, 239, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="bg-anasea-navy text-slate-200 font-sans antialiased selection:bg-anasea-cyan selection:text-anasea-dark overflow-x-hidden">
+
+    <!-- =====================================================================
+         PANDUAN KONFIGURASI CEPAT UNTUK GITHUB PAGES:
+         1. Simpan file ini dengan nama "index.html" di repository GitHub Anda.
+         2. Untuk mengubah Nomor WhatsApp tujuan, scroll ke bagian <script> di bawah
+            dan ubah nilai variabel `WHATSAPP_NUMBER` (format: 628xxxxxxxxxx).
+         ===================================================================== -->
+
+    <!-- ==================== HEADER / NAVBAR STICKY ==================== -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-anasea-border/70 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                
+                <!-- Brand Logo (Custom SVG Presisi Sesuai Referensi Gambar asep.png) -->
+                <a href="#beranda" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-12 h-11 flex items-center justify-center bg-white/95 rounded-xl p-1.5 shadow-lg shadow-anasea-cyan/20 group-hover:scale-105 transition-transform">
+                        <!-- Custom SVG Rekreasi Logo Anasea -->
+                        <svg viewBox="0 0 260 150" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Anasea">
+                            <!-- Sirip Atas (Cyan #00AEEF) -->
+                            <path d="M 118 46 C 128 36, 137 22, 138 14 C 144 21, 147 32, 145 38 C 135 40, 126 43, 118 46 Z" fill="#00AEEF"/>
+                            <!-- Lengkungan Punggung Atas (Cyan #00AEEF) -->
+                            <path d="M 85 95 C 92 60, 125 38, 158 41 C 182 43, 198 62, 204 77 C 186 63, 166 56, 146 57 C 122 59, 102 74, 85 95 Z" fill="#00AEEF"/>
+                            <!-- Kepala / Moncong Dinamis Kiri (Cyan #00AEEF) -->
+                            <path d="M 79 75 C 83 75, 84 85, 81 95 C 74 103, 65 113, 56 123 C 53 121, 53 116, 57 113 L 64 107 C 66 105, 63 102, 60 104 L 49 111 C 46 113, 42 108, 45 104 C 55 93, 66 83, 79 75 Z" fill="#00AEEF"/>
+                            <!-- Mata Putih di Kepala -->
+                            <circle cx="67" cy="94" r="3.8" fill="#FFFFFF"/>
+                            <!-- Badan Bawah Melengkung Panjang (Slate Blue #8B9DB8) -->
+                            <path d="M 61 131 C 85 105, 112 72, 144 65 C 174 59, 204 78, 226 106 C 237 120, 246 134, 253 146 C 232 124, 204 103, 174 96 C 151 91, 132 101, 118 119 C 103 137, 81 142, 61 131 Z" fill="#8B9DB8"/>
+                            <!-- Lingkaran Aksen Bawah (Cyan #00AEEF) -->
+                            <circle cx="166" cy="119" r="9.5" fill="#00AEEF"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-wider text-white leading-none">
+                            ANA<span class="text-anasea-cyan">SEA</span>
+                        </span>
+                        <span class="text-[10px] sm:text-xs font-medium tracking-widest text-anasea-slate uppercase mt-0.5">
+                            Film & Animation
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Search Bar Desktop (Gaya Marketplace) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <input type="text" id="desktopSearchInput" placeholder="Cari jasa film, animasi 3D, LUTs, VFX..." 
+                               class="w-full bg-anasea-dark/90 border border-anasea-border text-sm text-white placeholder-anasea-slate/70 rounded-xl pl-10 pr-4 py-2.5 focus:outline-none focus:border-anasea-cyan focus:ring-1 focus:ring-anasea-cyan transition-all">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-anasea-slate text-sm"></i>
+                    </div>
+                </div>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
+                    <a href="#beranda" class="text-slate-200 hover:text-anasea-cyan transition-colors">Beranda</a>
+                    <a href="#katalog" class="text-slate-200 hover:text-anasea-cyan transition-colors">Katalog Produk</a>
+                    <a href="#tentang" class="text-slate-200 hover:text-anasea-cyan transition-colors">Tentang Usaha</a>
+                    <a href="#kontak" class="text-slate-200 hover:text-anasea-cyan transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Tombol Aksi Kanan (Keranjang, WA Cepat, Menu Mobile) -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- Tombol Keranjang Belanja -->
+                    <button onclick="toggleCart(true)" aria-label="Buka Keranjang" 
+                            class="relative p-2.5 rounded-xl bg-anasea-card hover:bg-anasea-border border border-anasea-border text-white transition-all group">
+                        <i class="fa-solid fa-bag-shopping text-lg text-anasea-cyan group-hover:scale-110 transition-transform"></i>
+                        <span id="cartBadge" class="absolute -top-1.5 -right-1.5 bg-anasea-cyan text-anasea-dark text-xs font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow-md">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Tombol Hubungi WA di Header -->
+                    <button onclick="openDirectWhatsApp('Halo Anasea Studio! Saya ingin berkonsultasi mengenai layanan perfilman & animasi.')" 
+                            class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-anasea-ocean to-anasea-cyan hover:from-anasea-cyan hover:to-anasea-ocean text-anasea-dark font-bold text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-anasea-cyan/20 transition-all transform hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>WhatsApp</span>
+                    </button>
+
+                    <!-- Tombol Hamburger Mobile -->
+                    <button onclick="toggleMobileMenu()" aria-label="Menu Navigasi" 
+                            class="lg:hidden p-2.5 rounded-xl bg-anasea-card border border-anasea-border text-slate-200 hover:text-anasea-cyan">
+                        <i class="fa-solid fa-bars text-lg" id="mobileMenuIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar Mobile -->
+            <div class="md:hidden pb-3">
+                <div class="relative w-full">
+                    <input type="text" id="mobileSearchInput" placeholder="Cari produk atau jasa animasi..." 
+                           class="w-full bg-anasea-dark/90 border border-anasea-border text-sm text-white placeholder-anasea-slate/70 rounded-xl pl-10 pr-4 py-2 focus:outline-none focus:border-anasea-cyan">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-anasea-slate text-sm"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-anasea-dark border-t border-anasea-border px-4 pt-3 pb-5 space-y-2">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-anasea-card hover:text-anasea-cyan">Beranda</a>
+            <a href="#katalog" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-anasea-card hover:text-anasea-cyan">Katalog Produk</a>
+            <a href="#tentang" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-anasea-card hover:text-anasea-cyan">Tentang Usaha</a>
+            <a href="#kontak" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-anasea-card hover:text-anasea-cyan">Hubungi WhatsApp</a>
+        </div>
+    </header>
+
+    <!-- ==================== SECTION BERANDA (HERO BANNER) ==================== -->
+    <section id="beranda" class="relative pt-10 pb-16 lg:pt-20 lg:pb-24 bg-grid-pattern overflow-hidden">
+        <!-- Cahaya Ambient Biru di Latar Belakang -->
+        <div class="absolute top-10 left-1/4 w-96 h-96 bg-anasea-cyan/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-10 w-80 h-80 bg-anasea-ocean/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Konten Teks Hero -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-anasea-card/90 border border-anasea-cyan/30 text-anasea-cyan text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-anasea-cyan animate-ping"></span>
+                        <span>Official Studio & Digital Marketplace</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white leading-tight">
+                        Wujudkan Imajinasi Sinematik Bersama <span class="text-transparent bg-clip-text bg-gradient-to-r from-anasea-cyan via-sky-300 to-anasea-slate">ANASEA</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Platform terpadu jasa produksi film komersial, animasi 2D/3D, serta marketplace aset digital siap pakai untuk kreator, agensi, dan bisnis modern.
+                    </p>
+
+                    <!-- Tombol CTA Utama -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#katalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-anasea-cyan hover:bg-sky-400 text-anasea-dark font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-anasea-cyan/25 transition-all transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-store"></i>
+                            <span>Jelajahi Katalog</span>
+                        </a>
+                        <button onclick="openDirectWhatsApp('Halo Admin Anasea! Saya tertarik konsultasi proyek film/animasi.')" 
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-anasea-card hover:bg-anasea-border border border-anasea-border text-white font-semibold px-7 py-3.5 rounded-xl transition-all">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
+                            <span>Konsultasi via WhatsApp</span>
+                        </button>
+                    </div>
+
+                    <!-- Statistik Singkat Studio -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-anasea-border/60 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">120<span class="text-anasea-cyan">+</span></p>
+                            <p class="text-xs sm:text-sm text-anasea-slate">Proyek Selesai</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">450<span class="text-anasea-cyan">+</span></p>
+                            <p class="text-xs sm:text-sm text-anasea-slate">Aset Digital</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">99<span class="text-anasea-cyan">%</span></p>
+                            <p class="text-xs sm:text-sm text-anasea-slate">Klien Puas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Showcase Card Sinematik (Kanan) -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none animate-float">
+                        <!-- Frame Utama -->
+                        <div class="rounded-3xl bg-gradient-to-br from-anasea-card via-anasea-dark to-anasea-navy border border-anasea-cyan/30 p-6 shadow-2xl shadow-anasea-cyan/15">
+                            <!-- Header Window Ala Software Editing -->
+                            <div class="flex items-center justify-between pb-4 mb-5 border-b border-anasea-border">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                                </div>
+                                <span class="text-xs font-mono text-anasea-slate">ANASEA_RENDER_4K.mp4</span>
+                                <span class="px-2 py-0.5 text-[10px] font-bold bg-anasea-cyan/20 text-anasea-cyan rounded-md">60 FPS</span>
+                            </div>
+
+                            <!-- Area Preview Logo & Animasi -->
+                            <div class="relative rounded-2xl bg-white p-6 flex flex-col items-center justify-center overflow-hidden shadow-inner">
+                                <div class="w-44 sm:w-52">
+                                    <svg viewBox="0 0 260 150" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M 118 46 C 128 36, 137 22, 138 14 C 144 21, 147 32, 145 38 C 135 40, 126 43, 118 46 Z" fill="#00AEEF"/>
+                                        <path d="M 85 95 C 92 60, 125 38, 158 41 C 182 43, 198 62, 204 77 C 186 63, 166 56, 146 57 C 122 59, 102 74, 85 95 Z" fill="#00AEEF"/>
+                                        <path d="M 79 75 C 83 75, 84 85, 81 95 C 74 103, 65 113, 56 123 C 53 121, 53 116, 57 113 L 64 107 C 66 105, 63 102, 60 104 L 49 111 C 46 113, 42 108, 45 104 C 55 93, 66 83, 79 75 Z" fill="#00AEEF"/>
+                                        <circle cx="67" cy="94" r="3.8" fill="#FFFFFF"/>
+                                        <path d="M 61 131 C 85 105, 112 72, 144 65 C 174 59, 204 78, 226 106 C 237 120, 246 134, 253 146 C 232 124, 204 103, 174 96 C 151 91, 132 101, 118 119 C 103 137, 81 142, 61 131 Z" fill="#8B9DB8"/>
+                                        <circle cx="166" cy="119" r="9.5" fill="#00AEEF"/>
+                                    </svg>
+                                </div>
+                                <div class="mt-2 text-center">
+                                    <span class="font-display font-black text-2xl tracking-widest text-anasea-navy">ANASEA</span>
+                                    <p class="text-[11px] font-semibold tracking-widest text-anasea-slate uppercase">Creative Film & Animation</p>
+                                </div>
+                            </div>
+
+                            <!-- Timeline Bar Simulasi -->
+                            <div class="mt-5 space-y-2.5">
+                                <div class="flex justify-between text-xs text-anasea-slate">
+                                    <span><i class="fa-solid fa-film text-anasea-cyan mr-1.5"></i>VFX & Color Grading</span>
+                                    <span class="text-anasea-cyan font-semibold">Ready to Order</span>
+                                </div>
+                                <div class="w-full h-2 bg-anasea-dark rounded-full overflow-hidden">
+                                    <div class="w-4/5 h-full bg-gradient-to-r from-anasea-ocean to-anasea-cyan rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION KATALOG PRODUK (MARKETPLACE) ==================== -->
+    <section id="katalog" class="py-16 lg:py-24 bg-anasea-dark/50 border-t border-anasea-border/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header Katalog & Filter Kategori -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-anasea-cyan font-bold text-xs uppercase tracking-widest">Anasea Marketplace</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-1">
+                        Katalog Layanan & Aset Digital
+                    </h2>
+                    <p class="text-anasea-slate text-sm sm:text-base mt-2 max-w-xl">
+                        Pilih jasa produksi profesional atau aset animasi siap pakai. Klik "+ Keranjang" untuk memesan banyak item sekaligus via WhatsApp.
+                    </p>
+                </div>
+
+                <!-- Tab Filter Kategori -->
+                <div class="flex flex-wrap gap-2" id="categoryFilters">
+                    <button onclick="filterCategory('Semua')" data-category="Semua"
+                            class="category-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-anasea-cyan text-anasea-dark transition-all">
+                        Semua (6)
+                    </button>
+                    <button onclick="filterCategory('Jasa Produksi')" data-category="Jasa Produksi"
+                            class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-anasea-card text-slate-300 hover:text-white border border-anasea-border transition-all">
+                        Jasa Produksi
+                    </button>
+                    <button onclick="filterCategory('Aset 3D & Animasi')" data-category="Aset 3D & Animasi"
+                            class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-anasea-card text-slate-300 hover:text-white border border-anasea-border transition-all">
+                        Aset 3D & Animasi
+                    </button>
+                    <button onclick="filterCategory('Template & VFX')" data-category="Template & VFX"
+                            class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-anasea-card text-slate-300 hover:text-white border border-anasea-border transition-all">
+                        Template & VFX
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Produk Marketplace (Di-render via JavaScript) -->
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Produk akan dimuat otomatis oleh JavaScript -->
+            </div>
+
+            <!-- State Kosong Jika Pencarian Tidak Ditemukan -->
+            <div id="emptyState" class="hidden text-center py-16 bg-anasea-card/40 rounded-3xl border border-anasea-border">
+                <i class="fa-solid fa-clapperboard text-4xl text-anasea-slate mb-3"></i>
+                <h3 class="font-display font-bold text-xl text-white">Produk tidak ditemukan</h3>
+                <p class="text-anasea-slate text-sm mt-1">Coba gunakan kata kunci lain atau reset filter kategori.</p>
+                <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 bg-anasea-cyan text-anasea-dark font-bold text-sm rounded-xl">
+                    Tampilkan Semua Produk
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION TENTANG USAHA (ABOUT ANASEA) ==================== -->
+    <section id="tentang" class="py-16 lg:py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Kolom Kiri: Visual Identitas & Keunggulan -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-anasea-card border border-anasea-border rounded-3xl p-7 shadow-xl relative overflow-hidden">
+                        <div class="absolute -right-8 -bottom-8 w-40 h-40 bg-anasea-cyan/10 rounded-full blur-2xl"></div>
+                        <div class="flex items-center gap-4 mb-5">
+                            <div class="w-14 h-12 bg-white rounded-xl p-2 flex items-center justify-center shrink-0">
+                                <svg viewBox="0 0 260 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M 118 46 C 128 36, 137 22, 138 14 C 144 21, 147 32, 145 38 C 135 40, 126 43, 118 46 Z" fill="#00AEEF"/>
+                                    <path d="M 85 95 C 92 60, 125 38, 158 41 C 182 43, 198 62, 204 77 C 186 63, 166 56, 146 57 C 122 59, 102 74, 85 95 Z" fill="#00AEEF"/>
+                                    <path d="M 79 75 C 83 75, 84 85, 81 95 C 74 103, 65 113, 56 123 C 53 121, 53 116, 57 113 L 64 107 C 66 105, 63 102, 60 104 L 49 111 C 46 113, 42 108, 45 104 C 55 93, 66 83, 79 75 Z" fill="#00AEEF"/>
+                                    <circle cx="67" cy="94" r="3.8" fill="#FFFFFF"/>
+                                    <path d="M 61 131 C 85 105, 112 72, 144 65 C 174 59, 204 78, 226 106 C 237 120, 246 134, 253 146 C 232 124, 204 103, 174 96 C 151 91, 132 101, 118 119 C 103 137, 81 142, 61 131 Z" fill="#8B9DB8"/>
+                                    <circle cx="166" cy="119" r="9.5" fill="#00AEEF"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-xl text-white">Filosofi Brand Anasea</h3>
+                                <p class="text-xs text-anasea-cyan">Kelincahan, Kedalaman & Inovasi Visual</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Terinspirasi dari dinamika biota laut yang lincah dan luasnya samudra biru, <strong>Anasea</strong> hadir sebagai studio kreatif di bidang perfilman dan animasi yang menggabungkan seni bercerita (storytelling) dengan teknologi visual mutakhir.
+                        </p>
+                    </div>
+
+                    <!-- 3 Pilar Tahapan Produksi -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-anasea-card/60 border border-anasea-border rounded-2xl p-4">
+                            <div class="w-9 h-9 rounded-lg bg-anasea-cyan/15 text-anasea-cyan flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-pen-nib"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-sm">Pre-Production</h4>
+                            <p class="text-xs text-anasea-slate mt-1">Riset konsep, penulisan naskah & storyboard.</p>
+                        </div>
+                        <div class="bg-anasea-card/60 border border-anasea-border rounded-2xl p-4">
+                            <div class="w-9 h-9 rounded-lg bg-anasea-cyan/15 text-anasea-cyan flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-video"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-sm">Production</h4>
+                            <p class="text-xs text-anasea-slate mt-1">Sinematografi 4K, rigging 3D & animasi frame-by-frame.</p>
+                        </div>
+                        <div class="bg-anasea-card/60 border border-anasea-border rounded-2xl p-4">
+                            <div class="w-9 h-9 rounded-lg bg-anasea-cyan/15 text-anasea-cyan flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-sm">Post & VFX</h4>
+                            <p class="text-xs text-anasea-slate mt-1">Editing presisi, VFX, sound design & color grading.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Profil Usaha & Visi Misi -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-anasea-cyan font-bold text-xs uppercase tracking-widest">Tentang Usaha Kami</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">
+                        Partner Kreatif untuk Produksi Film, Animasi & Kebutuhan Aset Digital
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Anasea dibangun untuk menjembatani kebutuhan industri kreatif modern. Selain melayani pembuatan film pendek, video profil perusahaan, dan iklan animasi secara kustom, kami juga menyediakan marketplace aset digital (3D Character Rig, LUTs, dan Motion Graphics) agar kreator dapat bekerja lebih cepat dengan standar sinematik.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-anasea-cyan mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Kualitas Standar Broadcast</h4>
+                                <p class="text-xs text-anasea-slate mt-0.5">Mendukung resolusi hingga 4K UHD dengan manajemen warna profesional.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-anasea-cyan mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Transaksi Cepat via WhatsApp</h4>
+                                <p class="text-xs text-anasea-slate mt-0.5">Konsultasi langsung dengan tim produser tanpa alur birokrasi rumit.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-anasea-cyan mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Lisensi Komersial Jelas</h4>
+                                <p class="text-xs text-anasea-slate mt-0.5">Setiap aset digital dilengkapi hak penggunaan untuk proyek komersial klien.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-anasea-cyan mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Prototype Siap GitHub Pages</h4>
+                                <p class="text-xs text-anasea-slate mt-0.5">Arsitektur web ringan, responsif, dan teroptimasi untuk deployment statis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION KONTAK & CTA WHATSAPP ==================== -->
+    <section id="kontak" class="py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-gradient-to-r from-anasea-card via-[#132c52] to-anasea-card border border-anasea-cyan/30 p-8 sm:p-12 relative overflow-hidden shadow-2xl">
+                <div class="absolute right-0 top-0 w-72 h-72 bg-anasea-cyan/15 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
+                    <div class="text-center lg:text-left max-w-2xl space-y-3">
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                            Punya Ide Cerita atau Butuh Penawaran Khusus?
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base">
+                            Diskusikan kebutuhan produksi film, animasi kustom, atau pembelian paket aset bersama tim kreatif Anasea langsung melalui WhatsApp.
+                        </p>
+                    </div>
+                    <div class="shrink-0">
+                        <button onclick="openDirectWhatsApp('Halo Tim Anasea! Saya ingin mendiskusikan penawaran khusus untuk proyek kami.')" 
+                                class="inline-flex items-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-anasea-dark font-extrabold px-8 py-4 rounded-2xl shadow-lg shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5 text-base">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>Hubungi WhatsApp Sekarang</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-anasea-dark border-t border-anasea-border pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-anasea-border/60">
+                
+                <!-- Kolom Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-9 bg-white rounded-lg p-1 flex items-center justify-center">
+                            <svg viewBox="0 0 260 150" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M 118 46 C 128 36, 137 22, 138 14 C 144 21, 147 32, 145 38 C 135 40, 126 43, 118 46 Z" fill="#00AEEF"/>
+                                <path d="M 85 95 C 92 60, 125 38, 158 41 C 182 43, 198 62, 204 77 C 186 63, 166 56, 146 57 C 122 59, 102 74, 85 95 Z" fill="#00AEEF"/>
+                                <path d="M 79 75 C 83 75, 84 85, 81 95 C 74 103, 65 113, 56 123 C 53 121, 53 116, 57 113 L 64 107 C 66 105, 63 102, 60 104 L 49 111 C 46 113, 42 108, 45 104 C 55 93, 66 83, 79 75 Z" fill="#00AEEF"/>
+                                <circle cx="67" cy="94" r="3.8" fill="#FFFFFF"/>
+                                <path d="M 61 131 C 85 105, 112 72, 144 65 C 174 59, 204 78, 226 106 C 237 120, 246 134, 253 146 C 232 124, 204 103, 174 96 C 151 91, 132 101, 118 119 C 103 137, 81 142, 61 131 Z" fill="#8B9DB8"/>
+                                <circle cx="166" cy="119" r="9.5" fill="#00AEEF"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white tracking-wider">ANASEA</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-anasea-slate leading-relaxed">
+                        Studio Perfilman, Animasi & Marketplace Aset Digital. Menghadirkan karya visual berkelas dengan sentuhan sinematik modern.
+                    </p>
+                </div>
+
+                <!-- Navigasi Cepat -->
+                <div>
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Navigasi Cepat</h4>
+                    <ul class="space-y-2 text-sm text-anasea-slate">
+                        <li><a href="#beranda" class="hover:text-anasea-cyan transition-colors">Beranda Utama</a></li>
+                        <li><a href="#katalog" class="hover:text-anasea-cyan transition-colors">Katalog Produk & Jasa</a></li>
+                        <li><a href="#tentang" class="hover:text-anasea-cyan transition-colors">Tentang Usaha Anasea</a></li>
+                        <li><button onclick="toggleCart(true)" class="hover:text-anasea-cyan transition-colors">Keranjang Belanja</button></li>
+                    </ul>
+                </div>
+
+                <!-- Informasi Kontak -->
+                <div>
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Kontak Studio</h4>
+                    <ul class="space-y-2.5 text-sm text-anasea-slate">
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-anasea-cyan"></i>
+                            <span id="footerWaDisplay">+62 812-3456-7890</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-anasea-cyan"></i>
+                            <span>hello@anasea-studio.id</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-location-dot text-anasea-cyan"></i>
+                            <span>Indonesia • Creative Film & Animation Hub</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-anasea-slate">
+                <p>&copy; 2026 ANASEA Film & Animation Studio. Hak Cipta Dilindungi.</p>
+                <p class="text-anasea-cyan/80">GitHub Pages Ready Prototype • Single-File Architecture</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <button onclick="openDirectWhatsApp('Halo Anasea Studio! Saya mengunjungi website Anasea dan ingin bertanya.')" 
+            aria-label="Chat via WhatsApp"
+            class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-400 text-anasea-dark font-extrabold px-4 py-3.5 rounded-full shadow-2xl shadow-emerald-500/30 transition-all transform hover:scale-105 group">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline text-sm">Chat Admin</span>
+    </button>
+
+    <!-- ==================== MODAL DETAIL PRODUK ==================== -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="bg-anasea-card border border-anasea-border rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl transform transition-all">
+            <div id="modalContent">
+                <!-- Konten detail produk di-render oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE-OVER CART DRAWER (KERANJANG BELANJA) ==================== -->
+    <div id="cartDrawerOverlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-anasea-dark border-l border-anasea-border shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        
+        <!-- Header Drawer -->
+        <div class="p-5 border-b border-anasea-border flex items-center justify-between bg-anasea-card/50">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-anasea-cyan text-xl"></i>
+                <h3 class="font-display font-bold text-lg text-white">Keranjang Pesanan</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 rounded-xl text-anasea-slate hover:text-white hover:bg-anasea-border transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Daftar Item Keranjang -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Item keranjang dirender via JS -->
+        </div>
+
+        <!-- Footer Checkout WhatsApp -->
+        <div class="p-5 border-t border-anasea-border bg-anasea-card/60 space-y-4">
+            <div class="space-y-2.5">
+                <input type="text" id="customerNameInput" placeholder="Nama Anda / Nama Perusahaan (Opsional)" 
+                       class="w-full bg-anasea-dark border border-anasea-border rounded-xl px-3.5 py-2 text-sm text-white placeholder-anasea-slate/70 focus:outline-none focus:border-anasea-cyan">
+                <input type="text" id="customerNoteInput" placeholder="Catatan proyek singkat (Opsional)" 
+                       class="w-full bg-anasea-dark border border-anasea-border rounded-xl px-3.5 py-2 text-sm text-white placeholder-anasea-slate/70 focus:outline-none focus:border-anasea-cyan">
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+                <span class="text-sm text-anasea-slate">Total Estimasi</span>
+                <span id="cartTotalDisplay" class="font-display font-extrabold text-xl text-anasea-cyan">Rp 0</span>
+            </div>
+
+            <button onclick="checkoutViaWhatsApp()" id="checkoutWaBtn"
+                    class="w-full flex items-center justify-center gap-2.5 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed text-anasea-dark font-extrabold py-3.5 px-5 rounded-xl shadow-lg transition-all">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Checkout via WhatsApp</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== TOAST NOTIFICATION (PENGGANTI ALERT) ==================== -->
+    <div id="toastNotification" class="fixed bottom-24 right-6 z-50 hidden items-center gap-3 bg-anasea-card border border-anasea-cyan text-white px-4 py-3 rounded-2xl shadow-2xl text-sm font-medium">
+        <i class="fa-solid fa-circle-check text-anasea-cyan text-lg"></i>
+        <span id="toastMessage">Produk ditambahkan ke keranjang!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC & DATA ==================== -->
+    <script>
+        /**
+         * ====================================================================
+         * KONFIGURASI UTAMA ANASEA MARKETPLACE
+         * Ganti nomor WhatsApp di bawah ini dengan nomor admin usaha Anda.
+         * Gunakan format kode negara tanpa tanda '+' (Contoh: 6281234567890).
+         * ====================================================================
+         */
+        const WHATSAPP_NUMBER = "6281234567890";
+
+        // Data 6 Produk Unggulan Anasea (Jasa Produksi, Aset 3D, Template & VFX)
+        const PRODUCTS = [
+            {
+                id: 1,
+                title: "Jasa Produksi Video Company Profile & Iklan Komersial",
+                category: "Jasa Produksi",
+                price: 4500000,
+                rating: 4.9,
+                sold: 48,
+                duration: "Estimasi 7-14 Hari Kerja",
+                icon: "fa-video",
+                gradient: "from-sky-600 via-blue-800 to-anasea-navy",
+                shortDesc: "Produksi video sinematik 4K lengkap dengan konsep naskah, pengambilan gambar profesional, drone, dan voice over.",
+                fullDesc: "Layanan pembuatan video profil perusahaan dan iklan komersial berstandar sinema. Termasuk penyusunan konsep kreatif, scriptwriting, shooting kamera 4K Cinema, pencahayaan studio/outdoor, aerial drone, editing dinamis, serta lisensi musik komersial.",
+                deliverables: ["Master Video 4K & Full HD (MP4)", "Versi Cutdown Sosmed (Reels/TikTok)", "Revisi Mayor 2x", "File Proyek & Lisensi Musik"]
+            },
+            {
+                id: 2,
+                title: "Paket Animasi 2D Explainer Video Full HD",
+                category: "Jasa Produksi",
+                price: 2800000,
+                rating: 4.9,
+                sold: 64,
+                duration: "Estimasi 5-10 Hari Kerja",
+                icon: "fa-wand-magic-sparkles",
+                gradient: "from-cyan-500 via-sky-700 to-anasea-navy",
+                shortDesc: "Video animasi 2D custom untuk edukasi produk, startup, atau kampanye digital dengan ilustrasi vektor eksklusif.",
+                fullDesc: "Jelaskan produk atau layanan bisnis Anda secara menarik melalui animasi 2D custom. Setiap karakter dan aset visual digambar ulang menyesuaikan identitas brand Anda, dilengkapi sulih suara (voice over) profesional dan sound effects.",
+                deliverables: ["Durasi 60 - 90 Detik Full HD 1080p", "Custom Ilustrasi & Storyboard", "Voice Over (Bahasa Indonesia / Inggris)", "Background Music & SFX"]
+            },
+            {
+                id: 3,
+                title: "Anasea 3D Character Rigged Pack - Sci-Fi & Fantasy",
+                category: "Aset 3D & Animasi",
+                price: 450000,
+                rating: 4.8,
+                sold: 112,
+                duration: "Download Instan (.blend / .fbx)",
+                icon: "fa-cubes",
+                gradient: "from-indigo-600 via-blue-800 to-anasea-navy",
+                shortDesc: "Koleksi 5 karakter 3D siap animasi (Full Body & Facial Rig) dengan tekstur PBR 4K untuk Blender, Unreal & Unity.",
+                fullDesc: "Paket aset digital eksklusif dari Anasea Studio berisi 5 karakter bertema Sci-Fi & Fantasy. Sudah dilengkapi sistem rigging IK/FK yang mulus, kontrol ekspresi wajah (blendshapes), serta tekstur PBR resolusi 4K.",
+                deliverables: ["File Blender (.blend) & Universal (.fbx)", "Tekstur PBR 4K (Albedo, Roughness, Normal)", "Full Body + Facial Control Rig", "Lisensi Penggunaan Komersial"]
+            },
+            {
+                id: 4,
+                title: "Cinematic LUTs & Color Grading Preset Vol. 1",
+                category: "Template & VFX",
+                price: 250000,
+                rating: 4.9,
+                sold: 185,
+                duration: "Download Instan (.cube)",
+                icon: "fa-swatchbook",
+                gradient: "from-teal-500 via-cyan-800 to-anasea-navy",
+                shortDesc: "35 preset warna sinematik (.cube) untuk Premiere Pro, DaVinci Resolve, Final Cut & CapCut Desktop.",
+                fullDesc: "Tingkatkan kualitas visual rekaman kamera Anda dalam sekali klik. Dirancang khusus oleh colorist Anasea untuk menghasilkan tone biru samudra (Teal & Orange), moody film look, dan dokumenter modern yang natural.",
+                deliverables: ["35 File LUT (.CUBE) Standar Industri", "Kompatibel Log & Rec.709 Footage", "Panduan Instalasi PDF & Video", "Update Gratis Versi Mendatang"]
+            },
+            {
+                id: 5,
+                title: "Jasa Pembuatan Film Pendek & Dokumenter Sinematik",
+                category: "Jasa Produksi",
+                price: 8500000,
+                rating: 5.0,
+                sold: 23,
+                duration: "Estimasi 14-30 Hari Kerja",
+                icon: "fa-film",
+                gradient: "from-blue-600 via-slate-800 to-anasea-navy",
+                shortDesc: "Produksi film pendek fiksi, dokumenter instansi, atau brand storytelling dengan kru produksi penuh & tata suara sinema.",
+                fullDesc: "Layanan produksi film end-to-end mulai dari riset lapangan, penyutradaraan, sinematografi lensa anamorphic/prime, tata suara lapangan (boom & lavalier), hingga post-production color grading dan mastering DCP/Festival.",
+                deliverables: ["Durasi 5 - 15 Menit (4K Master)", "Tim Sutradara, DOP & Sound Engineer", "Original Scoring & Sound Mixing", "Poster Film & Teaser Trailer"]
+            },
+            {
+                id: 6,
+                title: "Motion Graphics & Lower Thirds Broadcast Bundle",
+                category: "Template & VFX",
+                price: 320000,
+                rating: 4.8,
+                sold: 97,
+                duration: "Download Instan (.mogrt / .aep)",
+                icon: "fa-layer-group",
+                gradient: "from-sky-500 via-indigo-800 to-anasea-navy",
+                shortDesc: "80+ template judul animasi, lower thirds, transisi modern, dan overlay HUD bertema biru futuristik.",
+                fullDesc: "Percepat alur editing video YouTube, berita, webinar, maupun acara korporat dengan bundel motion graphics siap pakai. Warna, font, dan durasi dapat disesuaikan dengan mudah tanpa perlu keahlian animasi rumit.",
+                deliverables: ["80+ Template .MOGRT & After Effects", "Resolusi 4K 60fps dengan Alpha Channel", "Kontrol Warna & Teks Otomatis", "Tutorial Penggunaan Cepat"]
+            }
+        ];
+
+        // State Aplikasi
+        let currentCategory = "Semua";
+        let searchQuery = "";
+        let cart = [];
+
+        // Format Angka ke Rupiah
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // Render Katalog Produk
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            const filtered = PRODUCTS.filter(product => {
+                const matchCategory = currentCategory === "Semua" || product.category === currentCategory;
+                const matchSearch = product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    product.shortDesc.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    product.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCategory && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => `
+                <article class="glass-card border border-anasea-border hover:border-anasea-cyan/60 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-anasea-cyan/10 group">
+                    <div>
+                        <!-- Thumbnail Visual Sinematik -->
+                        <div onclick="openProductModal(${product.id})" class="relative h-48 bg-gradient-to-br ${product.gradient} p-6 flex flex-col justify-between cursor-pointer overflow-hidden">
+                            <!-- Aksen Pola Lingkaran -->
+                            <div class="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-white/10 blur-xl group-hover:scale-125 transition-transform duration-500"></div>
+                            <div class="absolute inset-0 bg-grid-pattern opacity-40"></div>
+
+                            <div class="relative z-10 flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-lg text-[11px] font-bold bg-anasea-dark/80 text-anasea-cyan border border-anasea-cyan/30 backdrop-blur-xs">
+                                    ${product.category}
+                                </span>
+                                <span class="w-8 h-8 rounded-full bg-anasea-dark/60 text-white flex items-center justify-center text-xs group-hover:bg-anasea-cyan group-hover:text-anasea-dark transition-colors" title="Lihat Detail">
+                                    <i class="fa-solid fa-expand"></i>
+                                </span>
+                            </div>
+
+                            <!-- Ikon Tengah Visual -->
+                            <div class="relative z-10 flex items-center gap-4 my-auto">
+                                <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center text-white text-2xl shadow-lg group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid ${product.icon}"></i>
+                                </div>
+                                <div class="text-xs text-sky-100/90 font-medium">
+                                    <p class="uppercase tracking-wider text-[10px] text-anasea-cyan font-bold">ANASEA ORIGINAL</p>
+                                    <p class="mt-0.5">${product.duration}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Konten Kartu -->
+                        <div class="p-5 space-y-3">
+                            <!-- Rating & Terjual -->
+                            <div class="flex items-center justify-between text-xs text-anasea-slate">
+                                <div class="flex items-center gap-1 text-amber-400 font-semibold">
+                                    <i class="fa-solid fa-star"></i>
+                                    <span>${product.rating}</span>
+                                    <span class="text-anasea-slate font-normal ml-1">(${product.sold} terjual)</span>
+                                </div>
+                                <button onclick="openProductModal(${product.id})" class="text-anasea-cyan hover:underline font-medium">
+                                    Detail
+                                </button>
+                            </div>
+
+                            <!-- Judul Produk -->
+                            <h3 onclick="openProductModal(${product.id})" class="font-display font-bold text-lg text-white leading-snug line-clamp-2 cursor-pointer hover:text-anasea-cyan transition-colors">
+                                ${product.title}
+                            </h3>
+
+                            <!-- Deskripsi Singkat -->
+                            <p class="text-slate-300/90 text-xs sm:text-sm line-clamp-2 leading-relaxed">
+                                ${product.shortDesc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Harga & Tombol Aksi Marketplace -->
+                    <div class="p-5 pt-0 space-y-3">
+                        <div class="pt-3 border-t border-anasea-border/70 flex items-baseline justify-between">
+                            <div>
+                                <span class="text-[11px] text-anasea-slate block">Harga Mulai / Paket</span>
+                                <span class="font-display font-extrabold text-xl text-white">${formatRupiah(product.price)}</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="addToCart(${product.id})" 
+                                    class="flex items-center justify-center gap-1.5 bg-anasea-navy hover:bg-anasea-border border border-anasea-cyan/50 text-anasea-cyan font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition-all">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>+ Keranjang</span>
+                            </button>
+                            <button onclick="orderSingleProductWA(${product.id})" 
+                                    class="flex items-center justify-center gap-1.5 bg-anasea-cyan hover:bg-sky-400 text-anasea-dark font-extrabold text-xs sm:text-sm py-2.5 px-3 rounded-xl shadow-md transition-all">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Pesan WA</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Filter Kategori
+        function filterCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.className = "category-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-anasea-cyan text-anasea-dark transition-all shadow-md shadow-anasea-cyan/20";
+                } else {
+                    btn.className = "category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-anasea-card text-slate-300 hover:text-white border border-anasea-border transition-all";
+                }
+            });
+            renderProducts();
+        }
+
+        // Reset Filter
+        function resetFilters() {
+            searchQuery = "";
+            document.getElementById('desktopSearchInput').value = "";
+            document.getElementById('mobileSearchInput').value = "";
+            filterCategory("Semua");
+        }
+
+        // Sinkronisasi Search Bar Desktop & Mobile
+        function handleSearch(e) {
+            searchQuery = e.target.value;
+            document.getElementById('desktopSearchInput').value = searchQuery;
+            document.getElementById('mobileSearchInput').value = searchQuery;
+            renderProducts();
+        }
+
+        // Modal Detail Produk
+        function openProductModal(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById('productModal');
+            const content = document.getElementById('modalContent');
+
+            content.innerHTML = `
+                <div class="relative bg-gradient-to-r ${product.gradient} p-6 sm:p-8">
+                    <button onclick="closeProductModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-anasea-dark/70 text-white hover:bg-anasea-cyan hover:text-anasea-dark flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <span class="px-3 py-1 rounded-lg text-xs font-bold bg-anasea-dark/80 text-anasea-cyan border border-anasea-cyan/30">
+                        ${product.category}
+                    </span>
+                    <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white mt-3 pr-8">
+                        ${product.title}
+                    </h3>
+                    <div class="flex flex-wrap items-center gap-4 mt-3 text-xs text-sky-100">
+                        <span><i class="fa-solid fa-star text-amber-400 mr-1"></i> ${product.rating} (${product.sold} Terjual)</span>
+                        <span><i class="fa-solid fa-clock text-anasea-cyan mr-1"></i> ${product.duration}</span>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-5">
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-anasea-cyan mb-2">Deskripsi Lengkap</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed">${product.fullDesc}</p>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-anasea-cyan mb-2">Yang Anda Dapatkan:</h4>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${product.deliverables.map(item => `
+                                <li class="flex items-center gap-2 text-xs sm:text-sm text-slate-200 bg-anasea-dark/70 px-3 py-2 rounded-xl border border-anasea-border">
+                                    <i class="fa-solid fa-check text-anasea-cyan"></i>
+                                    <span>${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="pt-4 border-t border-anasea-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs text-anasea-slate block">Total Harga</span>
+                            <span class="font-display font-extrabold text-2xl text-white">${formatRupiah(product.price)}</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="addToCart(${product.id}); closeProductModal();" 
+                                    class="px-5 py-3 rounded-xl bg-anasea-dark border border-anasea-cyan text-anasea-cyan font-bold text-sm hover:bg-anasea-border transition-colors">
+                                + Keranjang
+                            </button>
+                            <button onclick="orderSingleProductWA(${product.id})" 
+                                    class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-anasea-dark font-extrabold text-sm flex items-center gap-2 shadow-lg transition-all">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Pesan Sekarang</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==================== LOGIKA KERANJANG BELANJA ====================
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`"${product.title.substring(0, 28)}..." masuk keranjang!`);
+        }
+
+        function updateQuantity(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cartBadge');
+            const container = document.getElementById('cartItemsContainer');
+            const totalDisplay = document.getElementById('cartTotalDisplay');
+            const checkoutBtn = document.getElementById('checkoutWaBtn');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalItems;
+            totalDisplay.textContent = formatRupiah(totalPrice);
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-anasea-slate">
+                        <i class="fa-solid fa-bag-shopping text-5xl mb-3 opacity-40"></i>
+                        <p class="font-semibold text-white">Keranjang masih kosong</p>
+                        <p class="text-xs mt-1 max-w-xs">Pilih jasa produksi atau aset animasi dari katalog untuk mulai memesan.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="bg-anasea-card border border-anasea-border rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex-1 min-w-0">
+                        <span class="text-[10px] font-bold text-anasea-cyan uppercase">${item.category}</span>
+                        <h4 class="font-bold text-sm text-white truncate">${item.title}</h4>
+                        <p class="text-xs font-semibold text-slate-300 mt-1">${formatRupiah(item.price * item.qty)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-anasea-dark border border-anasea-border rounded-xl p-1">
+                        <button onclick="updateQuantity(${item.id}, -1)" class="w-7 h-7 rounded-lg hover:bg-anasea-border text-white text-xs flex items-center justify-center">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span class="text-xs font-bold text-white w-5 text-center">${item.qty}</span>
+                        <button onclick="updateQuantity(${item.id}, 1)" class="w-7 h-7 rounded-lg hover:bg-anasea-border text-anasea-cyan text-xs flex items-center justify-center">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartDrawerOverlay');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // ==================== INTEGRASI WHATSAPP ====================
+        function openDirectWhatsApp(message) {
+            const encoded = encodeURIComponent(message);
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, '_blank');
+        }
+
+        function orderSingleProductWA(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const message = `Halo *ANASEA Studio*! Saya tertarik untuk memesan produk berikut:\n\n` +
+                            `• *Produk:* ${product.title}\n` +
+                            `• *Kategori:* ${product.category}\n` +
+                            `• *Harga:* ${formatRupiah(product.price)}\n\n` +
+                            `Mohon informasi langkah selanjutnya. Terima kasih!`;
+            openDirectWhatsApp(message);
+        }
+
+        function checkoutViaWhatsApp() {
+            if (cart.length === 0) return;
+
+            const customerName = document.getElementById('customerNameInput').value.trim();
+            const customerNote = document.getElementById('customerNoteInput').value.trim();
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            let orderList = cart.map((item, idx) => 
+                `${idx + 1}. *${item.title}* (${item.qty}x) - ${formatRupiah(item.price * item.qty)}`
+            ).join('\n');
+
+            let message = `Halo *ANASEA Film & Animation*! Saya ingin melakukan pemesanan melalui website:\n\n`;
+            if (customerName) message += `*Nama Pemesan:* ${customerName}\n`;
+            message += `\n*Daftar Pesanan:*\n${orderList}\n\n`;
+            message += `*Total Estimasi:* ${formatRupiah(totalPrice)}\n`;
+            if (customerNote) message += `*Catatan:* ${customerNote}\n`;
+            message += `\nMohon konfirmasi ketersediaan dan detail pembayarannya. Terima kasih!`;
+
+            openDirectWhatsApp(message);
+        }
+
+        // Toggle Menu Mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Toast Notification
+        let toastTimeout;
+        function showToast(text) {
+            const toast = document.getElementById('toastNotification');
+            const msg = document.getElementById('toastMessage');
+            msg.textContent = text;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Tutup Modal Jika Klik di Luar Area Konten
+        document.getElementById('productModal').addEventListener('click', function(e) {
+            if (e.target === this) closeProductModal();
+        });
+
+        // Inisialisasi Saat Halaman Dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+            document.getElementById('desktopSearchInput').addEventListener('input', handleSearch);
+            document.getElementById('mobileSearchInput').addEventListener('input', handleSearch);
+        });
+    </script>
+</body>
+</html>
